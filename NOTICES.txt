@@ -1,0 +1,41 @@
+QuantAds Exchange
+Copyright 2026 Quantrinity
+
+This product is a fork of Prebid Server (https://github.com/prebid/prebid-server).
+
+Prebid Server
+Copyright 2017 PREBID.ORG, INC
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this software except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+The full license text is in the LICENSE file at the root of this repository.
+
+Attribution
+-----------
+QuantAds Exchange is derived from Prebid Server, developed by Prebid.org, Inc.
+and its contributors. All upstream copyright, patent, trademark, and
+attribution notices in the source files are retained unmodified. The Go module
+path (github.com/prebid/prebid-server/v4) is kept as-is to stay compatible with
+upstream merges.
+
+Modifications made by Quantrinity in this fork:
+- Rebranded documentation (README.md) for QuantAds Exchange.
+- Added REPO_MANIFEST.json, .env.quantrinity.example, NOTICES.txt, and
+  .github/workflows/quant-ci.yml.
+
+"Prebid" and "Prebid Server" are trademarks of Prebid.org, Inc. Their use here
+is only to identify the upstream project. QuantAds Exchange is not endorsed by
+or affiliated with Prebid.org, Inc.
+
+Third-party dependencies are listed in go.mod and go.sum. Each dependency is
+distributed under its own license.

@@ -1,0 +1,28 @@
+{
+  "name": "quant-ads",
+  "product": "QuantAds Exchange",
+  "domain": "ads.quantrinity.in",
+  "description": "Consent-aware OpenRTB ad exchange with QuantPay creator payouts and QuantAnalytics / Superset reporting.",
+  "language": "go",
+  "license": "Apache-2.0",
+  "upstream": {
+    "repo": "prebid/prebid-server",
+    "url": "https://github.com/prebid/prebid-server",
+    "license": "Apache-2.0",
+    "copyright": "Copyright 2017 PREBID.ORG, INC",
+    "goModule": "github.com/prebid/prebid-server/v4"
+  },
+  "ports": {
+    "http": 8000,
+    "admin": 6060
+  },
+  "healthcheck": "/status",
+  "integrations": {
+    "identity": "QuantID",
+    "payouts": "QuantPay",
+    "analytics": ["QuantAnalytics", "Superset"]
+  },
+  "envExample": ".env.quantrinity.example",
+  "ci": ".github/workflows/quant-ci.yml",
+  "notices": "NOTICES.txt"
+}

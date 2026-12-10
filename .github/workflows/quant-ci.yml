@@ -1,0 +1,57 @@
+name: Quant CI
+
+on:
+  push:
+    branches: [master, "feat/**"]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Validate REPO_MANIFEST.json
+        run: python3 -m json.tool REPO_MANIFEST.json > /dev/null
+
+      - name: Check license files
+        run: |
+          test -f LICENSE
+          test -f NOTICES.txt
+          grep -q "Apache License" LICENSE
+          grep -q "prebid/prebid-server" NOTICES.txt
+
+  build-test:
+    needs: metadata
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Build
+        run: go build ./...
+
+      - name: Validate
+        run: ./validate.sh --nofmt --cov --race 10
+        env:
+          GO111MODULE: "on"
+
+  docker:
+    needs: build-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build --platform linux/amd64 -t quantads-exchange:ci .
